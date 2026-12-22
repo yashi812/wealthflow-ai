@@ -4,21 +4,21 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
   {
     title: "Product",
     links: [
-      { label: "Features", href: "#product" },
-      { label: "Lead Generation", href: "#lead-gen" },
-      { label: "Qualification", href: "#qualification" },
-      { label: "Follow-Up", href: "#follow-up" },
-      { label: "CRM", href: "#crm" },
-      { label: "Analytics", href: "#analytics" },
+      { label: "Features", href: "/#product" },
+      { label: "Lead Generation", href: "/#lead-gen" },
+      { label: "Qualification", href: "/#qualification" },
+      { label: "Follow-Up", href: "/#follow-up" },
+      { label: "CRM", href: "/#crm" },
+      { label: "Analytics", href: "/#analytics" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "Pricing", href: "#pricing" },
-      { label: "Security", href: "#security" },
-      { label: "FAQ", href: "#faq" },
-      { label: "Demo", href: "#demo" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Security", href: "/#security" },
+      { label: "FAQ", href: "/#faq" },
+      { label: "Demo", href: "/#demo" },
     ],
   },
   {
@@ -26,7 +26,9 @@ const COLUMNS: { title: string; links: { label: string; href: string }[] }[] = [
     links: [
       { label: "Log in", href: "/sign-in" },
       { label: "Start Free", href: "/sign-up" },
-      { label: "Privacy", href: "#compliance" },
+      { label: "Privacy", href: "/privacy" },
+      { label: "Terms", href: "/terms" },
+      { label: "Refund Policy", href: "/refund-policy" },
     ],
   },
 ];
@@ -110,8 +112,9 @@ export function Footer() {
         <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-ink-200 pt-6 text-xs text-ink-500 sm:flex-row sm:items-center dark:border-ink-800 dark:text-ink-400">
           <p>&copy; {new Date().getFullYear()} WealthFlow AI. All rights reserved.</p>
           <div className="flex gap-5">
-            <a href="#compliance" className="hover:text-ink-900 dark:hover:text-ink-100">Privacy</a>
-            <a href="#compliance" className="hover:text-ink-900 dark:hover:text-ink-100">Terms</a>
+            <a href="/privacy" className="hover:text-ink-900 dark:hover:text-ink-100">Privacy</a>
+            <a href="/terms" className="hover:text-ink-900 dark:hover:text-ink-100">Terms</a>
+            <a href="/refund-policy" className="hover:text-ink-900 dark:hover:text-ink-100">Refund Policy</a>
             <a href="#compliance" className="hover:text-ink-900 dark:hover:text-ink-100">Do Not Contact</a>
           </div>
         </div>

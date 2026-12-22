@@ -112,13 +112,25 @@ function AppShell() {
             to="/app/settings/icp"
             className={
               "flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium " +
-              (pathname.startsWith("/app/settings")
+              (pathname === "/app/settings/icp"
                 ? "bg-brand-50 text-brand-700 dark:bg-brand-950/50 dark:text-brand-200"
                 : "text-ink-500 hover:bg-ink-100 dark:text-ink-400 dark:hover:bg-ink-800")
             }
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" /></svg>
             Ideal Client Profile
+          </Link>
+          <Link
+            to="/app/settings/billing"
+            className={
+              "mt-1 flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium " +
+              (pathname === "/app/settings/billing"
+                ? "bg-brand-50 text-brand-700 dark:bg-brand-950/50 dark:text-brand-200"
+                : "text-ink-500 hover:bg-ink-100 dark:text-ink-400 dark:hover:bg-ink-800")
+            }
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2 10h20" /></svg>
+            Billing
           </Link>
           <div className="mt-1">
             <Button variant="ghost" size="sm" className="w-full justify-start" onClick={onLogout}>

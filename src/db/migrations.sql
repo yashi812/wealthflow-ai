@@ -440,3 +440,39 @@ CREATE TABLE IF NOT EXISTS reset_tokens (
 );
 CREATE INDEX IF NOT EXISTS idx_reset_tokens_user  ON reset_tokens (user_id);
 CREATE INDEX IF NOT EXISTS idx_reset_tokens_hash  ON reset_tokens (token_hash);
+
+-- ---------------------------------------------------------------------------
+-- Paddle Billing (Merchant of Record)
+--
+-- Paddle charges the customer, handles global sales tax/VAT and pays out to the
+-- seller, so we never store card data. These columns mirror the parts of a
+-- Paddle subscription we need to render billing state; the paddle_* ids are the
+-- join keys for webhook events. All statements are idempotent.
+-- ---------------------------------------------------------------------------
+ALTER TABLE subscriptions ADD COLUMN IF NOT EXISTS paddle_customer_id     text;
+ALTER TABLE subscriptions ADD COLUMN IF NOT EXISTS paddle_subscription_id text;
+ALTER TABLE subscriptions ADD COLUMN IF NOT EXISTS paddle_price_id        text;
+ALTER TABLE subscriptions ADD COLUMN IF NOT EXISTS billing_interval       text;
+ALTER TABLE subscriptions ADD COLUMN IF NOT EXISTS trial_ends_at          timestamptz;
+ALTER TABLE subscriptions ADD COLUMN IF NOT EXISTS cancel_at_period_end   boolean NOT NULL DEFAULT false;
+ALTER TABLE subscriptions ADD COLUMN IF NOT EXISTS last_event_at          timestamptz;
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_subscriptions_paddle_customer
+  ON subscriptions (paddle_customer_id) WHERE paddle_customer_id IS NOT NULL;
+CREATE UNIQUE INDEX IF NOT EXISTS idx_subscriptions_paddle_subscription
+  ON subscriptions (paddle_subscription_id) WHERE paddle_subscription_id IS NOT NULL;
+
+-- Existing trial rows predate trial tracking: give them the standard 14 days.
+UPDATE subscriptions
+   SET trial_ends_at = created_at + interval '14 days'
+ WHERE status = 'trialing' AND trial_ends_at IS NULL;
+
+-- Webhook idempotency: an event id is applied at most once, so Paddle's retries
+-- can never double-write a subscription state change.
+CREATE TABLE IF NOT EXISTS paddle_webhook_events (
+  event_id        text PRIMARY KEY,
+  event_type      text,
+  organization_id uuid REFERENCES organizations(id) ON DELETE SET NULL,
+  received_at     timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS idx_paddle_events_received ON paddle_webhook_events (received_at);

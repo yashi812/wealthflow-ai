@@ -7,10 +7,10 @@ import { cn } from "~/lib/cn";
 const LINK = (href: string, label: string) => ({ href, label });
 
 const NAV_LINKS = [
-  LINK("#product", "Product"),
-  LINK("#pricing", "Pricing"),
-  LINK("#faq", "FAQ"),
-  LINK("#security", "Security"),
+  LINK("/#product", "Product"),
+  LINK("/pricing", "Pricing"),
+  LINK("/#faq", "FAQ"),
+  LINK("/#security", "Security"),
 ];
 
 function Logo({ dark }: { dark?: boolean }) {

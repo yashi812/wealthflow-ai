@@ -8,6 +8,8 @@ import { Badge } from "~/components/ui/Badge";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/Card";
 import { KpiCard } from "~/components/ui/KpiCard";
 import { ButtonLink } from "~/components/ui/Button";
+import { PlanCheckoutButton } from "~/components/payments/PlanCheckoutButton";
+import type { PlanKey } from "~/lib/payments/plans";
 import { cn } from "~/lib/cn";
 import {
   IconRadar,
@@ -907,6 +909,7 @@ function Section10() {
 
 const PLANS = [
   {
+    key: "starter",
     name: "Starter",
     monthly: 99,
     tagline: "For solo advisors getting started.",
@@ -922,6 +925,7 @@ const PLANS = [
     popular: false,
   },
   {
+    key: "growth",
     name: "Growth",
     monthly: 249,
     tagline: "For growing firms that want more.",
@@ -939,6 +943,7 @@ const PLANS = [
     popular: true,
   },
   {
+    key: "pro",
     name: "Pro",
     monthly: 499,
     tagline: "For established advisory teams.",
@@ -956,6 +961,7 @@ const PLANS = [
     popular: false,
   },
   {
+    key: "enterprise",
     name: "Enterprise",
     monthly: null,
     tagline: "For firms & multi-org practices.",
@@ -1045,13 +1051,24 @@ function Pricing() {
                   </li>
                 ))}
               </ul>
-              <ButtonLink
-                href="/sign-up"
-                variant={p.popular ? "primary" : p.monthly ? "outline" : "secondary"}
-                className="mt-6 w-full"
-              >
-                {p.cta}
-              </ButtonLink>
+              <div className="mt-6">
+                {p.monthly ? (
+                  <PlanCheckoutButton
+                    plan={p.key as PlanKey}
+                    label={p.cta}
+                    variant={p.popular ? "primary" : "outline"}
+                    annual={annual}
+                  />
+                ) : (
+                  <ButtonLink
+                    href="mailto:sales@wealthflow.ai?subject=WealthFlow%20AI%20Enterprise"
+                    variant="secondary"
+                    className="w-full"
+                  >
+                    {p.cta}
+                  </ButtonLink>
+                )}
+              </div>
             </Card>
           </Reveal>
         ))}
